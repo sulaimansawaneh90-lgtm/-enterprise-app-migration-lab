@@ -54,3 +54,28 @@ jobs:
 
       - name: Validate Docker Compose
         run: docker compose config --quiet
+
+      - name: Build Authentication Service image
+        run: docker build -t migration-authentication:ci ./applications/authentication-service
+
+      - name: Scan Authentication Service image with Trivy
+        uses: aquasecurity/trivy-action@0.35.0
+        with:
+          image-ref: migration-authentication:ci
+          format: table
+          exit-code: '1'
+          severity: CRITICAL,HIGH
+          scanners: vuln
+          version: v0.76.2
+      - name: Build Backend API image
+        run: docker build -t migration-backend:ci ./applications/backend-api
+
+      - name: Scan Backend API image with Trivy
+        uses: aquasecurity/trivy-action@0.35.0
+        with:
+          image-ref: migration-backend:ci
+          format: table
+          exit-code: '1'
+          severity: CRITICAL,HIGH
+          scanners: vuln
+          version: v0.76.2
