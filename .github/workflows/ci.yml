@@ -65,6 +65,8 @@ jobs:
           format: table
           exit-code: '1'
           severity: CRITICAL,HIGH
+          scanners: vuln
+          version: v0.76.2
       - name: Build Backend API image
         run: docker build -t migration-backend:ci ./applications/backend-api
 
@@ -75,3 +77,5 @@ jobs:
           format: table
           exit-code: '1'
           severity: CRITICAL,HIGH
+          scanners: vuln
+          version: v0.76.2

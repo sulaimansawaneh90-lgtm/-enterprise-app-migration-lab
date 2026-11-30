@@ -1,25 +1,21 @@
-FROM python:3.12-slim
-
+FROM python:3.12-alpine
 
 WORKDIR /app
 
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
 
-# Apply operating-system security updates
-RUN apt-get update \
-    && apt-get upgrade -y --no-install-recommends \
-    && rm -rf /var/lib/apt/lists/*
-
 COPY requirements.txt .
 
-RUN pip install --no-cache-dir -r requirements.txt
+RUN apk update \
+    && apk upgrade --available \
+    && rm -rf /var/cache/apk/* \
+    && pip install --no-cache-dir -r requirements.txt
 
 COPY authentication/ ./authentication/
 
-# Create a dedicated non-root user with fixed UID/GID
-RUN groupadd --gid 10001 appuser \
-    && useradd --uid 10001 --gid 10001 --create-home appuser \
+RUN addgroup -g 10001 appuser \
+    && adduser -D -u 10001 -G appuser appuser \
     && chown -R appuser:appuser /app
 
 USER 10001:10001
