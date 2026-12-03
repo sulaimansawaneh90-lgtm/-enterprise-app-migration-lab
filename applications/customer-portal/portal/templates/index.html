@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Home | Enterprise Portal{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>Welcome to the Enterprise Portal</h1>
+
+        <p>
+            Access your account, manage your profile, and use enterprise services
+            through a secure application platform.
+        </p>
+
+        <div class="hero-actions">
+            <a href="{{ url_for('register') }}" class="button primary">
+                Create Account
+            </a>
+
+            <a href="{{ url_for('login') }}" class="button secondary">
+                Login
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="features">
+    <h2>Enterprise Services</h2>
+
+    <div class="feature-grid">
+        <div class="feature-card">
+            <h3>🔐 Authentication</h3>
+            <p>Secure account registration and login using JWT authentication.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>👤 User Profiles</h3>
+            <p>Access your account information through the protected API.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>📄 Document Management</h3>
+            <p>Securely store and manage enterprise documents.</p>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

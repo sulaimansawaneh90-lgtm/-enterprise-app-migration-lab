@@ -1,0 +1,440 @@
+/* =========================
+   Global Styles
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f7fb;
+    color: #1f2937;
+    line-height: 1.6;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* =========================
+   Navigation
+========================= */
+
+.navbar {
+    background: #111827;
+    color: #ffffff;
+    padding: 18px 0;
+}
+
+.nav-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.brand {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 1.3rem;
+    font-weight: bold;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+nav a {
+    color: #d1d5db;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+nav a:hover {
+    color: #ffffff;
+}
+
+/* =========================
+   Buttons
+========================= */
+
+.button {
+    display: inline-block;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.button:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+}
+
+.primary {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+.secondary {
+    background: #e5e7eb;
+    color: #111827;
+}
+
+.nav-button {
+    background: #2563eb;
+    color: #ffffff !important;
+    padding: 8px 14px;
+    border-radius: 6px;
+}
+
+.full-width {
+    width: 100%;
+}
+
+/* =========================
+   Hero Section
+========================= */
+
+.hero {
+    background: linear-gradient(135deg, #1e3a8a, #2563eb);
+    color: #ffffff;
+    padding: 80px 40px;
+    margin: 40px 0;
+    border-radius: 16px;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    max-width: 700px;
+    margin: 0 auto 30px;
+    color: #dbeafe;
+    font-size: 1.1rem;
+}
+
+.hero-actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+/* =========================
+   Features
+========================= */
+
+.features {
+    padding: 30px 0 60px;
+}
+
+.features h2 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.feature-card {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.feature-card h3 {
+    margin-bottom: 12px;
+    color: #1e40af;
+}
+
+/* =========================
+   Authentication Pages
+========================= */
+
+.auth-container {
+    min-height: 70vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 0;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 450px;
+    background: #ffffff;
+    padding: 35px;
+    border-radius: 14px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+.auth-card h1 {
+    margin-bottom: 10px;
+}
+
+.auth-card > p {
+    color: #6b7280;
+    margin-bottom: 25px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.form-group small {
+    display: block;
+    margin-top: 6px;
+    color: #6b7280;
+}
+
+.auth-footer {
+    margin-top: 25px;
+    text-align: center;
+}
+
+.auth-footer a {
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* =========================
+   Profile Page
+========================= */
+
+.profile-container {
+    padding: 60px 0;
+}
+
+.profile-card {
+    max-width: 700px;
+    margin: 0 auto;
+    background: #ffffff;
+    padding: 35px;
+    border-radius: 14px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+.profile-header {
+    margin-bottom: 30px;
+}
+
+.profile-header p {
+    color: #6b7280;
+}
+
+.profile-details {
+    margin-bottom: 30px;
+}
+
+.profile-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 15px 0;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.profile-label {
+    font-weight: bold;
+    color: #6b7280;
+}
+
+.profile-value {
+    text-align: right;
+}
+
+/* =========================
+   Flash Messages
+========================= */
+
+.flash-container {
+    margin-top: 20px;
+}
+
+.flash {
+    padding: 14px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+}
+
+.flash.success {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.flash.error {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+/* =========================
+   Footer
+========================= */
+
+footer {
+    background: #111827;
+    color: #9ca3af;
+    text-align: center;
+    padding: 25px 0;
+    margin-top: 40px;
+}
+
+/* =========================
+   Responsive Design
+========================= */
+
+@media (max-width: 768px) {
+    .nav-content {
+        flex-direction: column;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero {
+        padding: 50px 20px;
+    }
+
+    .hero h1 {
+        font-size: 2rem;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .auth-card,
+    .profile-card {
+        padding: 25px;
+    }
+
+    .profile-item {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .profile-value {
+        text-align: left;
+    }
+}
+
+/* =========================
+   Document Management
+========================= */
+
+.documents-container {
+    padding: 50px 0;
+}
+
+.documents-header {
+    margin-bottom: 30px;
+}
+
+.documents-header p {
+    color: #6b7280;
+}
+
+.upload-card,
+.document-card {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    margin-bottom: 25px;
+}
+
+.upload-card h2,
+.document-list h2 {
+    margin-bottom: 20px;
+}
+
+.document-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin: 20px 0;
+}
+
+.document-card h3 {
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+.document-card p {
+    color: #6b7280;
+    font-size: 0.9rem;
+    margin-bottom: 5px;
+    overflow-wrap: anywhere;
+}
+
+.document-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.document-actions form {
+    display: inline-block;
+}
+
+.danger {
+    background: #dc2626;
+    color: #ffffff;
+}
+
+.empty-state {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+    color: #6b7280;
+    margin: 20px 0;
+}
+
+@media (max-width: 768px) {
+    .document-grid {
+        grid-template-columns: 1fr;
+    }
+}

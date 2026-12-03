@@ -3,12 +3,16 @@ from functools import wraps
 
 import jwt
 import psycopg
-from flask import Flask, jsonify, request
+import requests
+from flask import Flask, jsonify, request, Response
 
 app = Flask(__name__)
 
 SECRET_KEY = os.environ["JWT_SECRET_KEY"]
 DATABASE_URL = os.environ["DATABASE_URL"]
+DOCUMENT_STORAGE_URL = os.environ["DOCUMENT_STORAGE_URL"].rstrip("/")
+
+DOCUMENT_STORAGE_TIMEOUT = 30
 
 
 def get_db_connection():
@@ -43,6 +47,22 @@ def require_authentication(function):
     return wrapper
 
 
+def document_storage_headers():
+    authorization = request.headers.get("Authorization")
+
+    return {
+        "Authorization": authorization
+    }
+
+
+def handle_document_storage_error(error):
+    app.logger.error("Document Storage request failed: %s", error)
+
+    return jsonify({
+        "error": "Document Storage service is unavailable"
+    }), 503
+
+
 @app.get("/health")
 def health():
     try:
@@ -56,6 +76,7 @@ def health():
 
     except Exception:
         app.logger.exception("Backend health check failed")
+
         return jsonify({
             "status": "unhealthy",
             "service": "backend-api"
@@ -88,7 +109,128 @@ def profile():
 
     except Exception:
         app.logger.exception("Profile retrieval failed")
-        return jsonify({"error": "Unable to retrieve profile"}), 500
+
+        return jsonify({
+            "error": "Unable to retrieve profile"
+        }), 500
+
+
+# --------------------------------------------------
+# DOCUMENT STORAGE INTEGRATION
+# --------------------------------------------------
+
+
+@app.get("/api/documents")
+@require_authentication
+def list_documents():
+    try:
+        storage_response = requests.get(
+            f"{DOCUMENT_STORAGE_URL}/documents",
+            headers=document_storage_headers(),
+            timeout=DOCUMENT_STORAGE_TIMEOUT
+        )
+
+        return Response(
+            storage_response.content,
+            status=storage_response.status_code,
+            content_type=storage_response.headers.get(
+                "Content-Type",
+                "application/json"
+            )
+        )
+
+    except requests.RequestException as error:
+        return handle_document_storage_error(error)
+
+
+@app.post("/api/documents")
+@require_authentication
+def upload_document():
+    uploaded_file = request.files.get("file")
+
+    if not uploaded_file:
+        return jsonify({"error": "No file provided"}), 400
+
+    try:
+        storage_response = requests.post(
+            f"{DOCUMENT_STORAGE_URL}/documents",
+            headers=document_storage_headers(),
+            files={
+                "file": (
+                    uploaded_file.filename,
+                    uploaded_file.stream,
+                    uploaded_file.content_type
+                )
+            },
+            timeout=DOCUMENT_STORAGE_TIMEOUT
+        )
+
+        return Response(
+            storage_response.content,
+            status=storage_response.status_code,
+            content_type=storage_response.headers.get(
+                "Content-Type",
+                "application/json"
+            )
+        )
+
+    except requests.RequestException as error:
+        return handle_document_storage_error(error)
+
+
+@app.get("/api/documents/<document_id>")
+@require_authentication
+def download_document(document_id):
+    try:
+        storage_response = requests.get(
+            f"{DOCUMENT_STORAGE_URL}/documents/{document_id}",
+            headers=document_storage_headers(),
+            timeout=DOCUMENT_STORAGE_TIMEOUT
+        )
+
+        response = Response(
+            storage_response.content,
+            status=storage_response.status_code,
+            content_type=storage_response.headers.get(
+                "Content-Type",
+                "application/octet-stream"
+            )
+        )
+
+        content_disposition = storage_response.headers.get(
+            "Content-Disposition"
+        )
+
+        if content_disposition:
+            response.headers["Content-Disposition"] = content_disposition
+
+        return response
+
+    except requests.RequestException as error:
+        return handle_document_storage_error(error)
+
+
+@app.delete("/api/documents/<document_id>")
+@require_authentication
+def delete_document(document_id):
+    try:
+        storage_response = requests.delete(
+            f"{DOCUMENT_STORAGE_URL}/documents/{document_id}",
+            headers=document_storage_headers(),
+            timeout=DOCUMENT_STORAGE_TIMEOUT
+        )
+
+        return Response(
+            storage_response.content,
+            status=storage_response.status_code,
+            content_type=storage_response.headers.get(
+                "Content-Type",
+                "application/json"
+            )
+        )
+
+    except requests.RequestException as error:
+        return handle_document_storage_error(error)
 
 
 if __name__ == "__main__":

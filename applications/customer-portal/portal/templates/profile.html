@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}My Profile | Enterprise Portal{% endblock %}
+
+{% block content %}
+
+<section class="profile-container">
+    <div class="profile-card">
+        <div class="profile-header">
+            <h1>My Profile</h1>
+            <p>Account information</p>
+        </div>
+
+        <div class="profile-details">
+            <div class="profile-item">
+                <span class="profile-label">User ID</span>
+                <span class="profile-value">{{ profile.id }}</span>
+            </div>
+
+            <div class="profile-item">
+                <span class="profile-label">Username</span>
+                <span class="profile-value">{{ profile.username }}</span>
+            </div>
+
+            <div class="profile-item">
+                <span class="profile-label">Email</span>
+                <span class="profile-value">{{ profile.email }}</span>
+            </div>
+        </div>
+
+        <a href="{{ url_for('logout') }}" class="button secondary">
+            Logout
+        </a>
+    </div>
+</section>
+
+{% endblock %}

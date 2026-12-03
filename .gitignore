@@ -40,3 +40,6 @@ Dockerfile.backup
 Dockerfile.pip-removed
 # Local security scan reports
 security/reports/
+
+# Local development TLS certificates
+infrastructure/nginx/certs/
